@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Business Certificate Courses</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #111;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 10px 0;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 700px;
+      background: #fff;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .dropdown.single {
+      width: 220px;
+      grid-template-columns: 1fr;
+    }
+
+    .dropdown h4 {
+      color: #9d0b2b;
+      margin-bottom: 10px;
+    }
+
+    .dropdown a {
+      display: block;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .dropdown p {
+      font-size: 14px;
+      color: #555;
+    }
+    .nav-item.active .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .logo span {
+      color: #a51c30;
+      font-weight: bold;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    nav a.active {
+      color: #a51c30;
+      border-bottom: 2px solid #a51c30;
+      padding-bottom: 4px;
+    }
+
+    .auth {
+      display: flex;
+      gap: 15px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: #cfe7e8;
+      padding: 60px 80px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .category {
+      padding: 60px 80px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .category-header h2 {
+      font-size: 28px;
+      color: #a51c30;
+    }
+
+    .category-header p {
+      max-width: 600px;
+      margin-top: 10px;
+      color: #555;
+    }
+
+    .category-header button {
+      background: #a51c30;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      padding: 16px;
+      position: relative;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .prof {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      font-size: 15px;
+      line-height: 1.4;
+      color: #444;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 8px;
+      font-size: 12px;
+      color: white;
+    }
+
+    .badge.new {
+      background: #a51c30;
+    }
+    .card.wide {
+      grid-column: span 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.wide .meta {
+      font-size: 14px;
+      color: #666;
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .price span {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .badge.updated {
+      background: #8b0033;
+    }
+
+    .courses {
+      overflow-x: auto;
+    }
+    .multi {
+      margin: 80px auto;
+      max-width: 1200px;
+    }
+
+    .multi-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .multi-title h2 {
+      font-size: 14px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .multi-title span {
+      width: 60px;
+      height: 2px;
+      background: #f1b434;
+    }
+
+    .multi-card {
+      display: flex;
+      gap: 30px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 30px;
+      background: #fff;
+    }
+
+    .img-box {
+      position: relative;
+      min-width: 280px;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #fff;
+      border-radius: 4px;
+    }
+
+    .badge.red {
+      background: #8b0033;
+    }
+
+    .badge.updated {
+      background: #a0003c;
+    }
+
+    .content h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .content p {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 14px;
+    }
+
+    .info p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #000;
+    }
+
+    .type {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+    .footer {
+      background: #111;
+      color: #ddd;
+      padding: 60px 20px 30px;
+      margin-top: 80px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .footer-col p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #bbb;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #bbb;
+      font-size: 14px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #f1b434;
+    }
+
+    .footer-form {
+      display: flex;
+      margin-top: 10px;
+    }
+
+    .footer-form input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .footer-form button {
+      padding: 10px 16px;
+      background: #8b0033;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .footer-form button:hover {
+      opacity: 0.9;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      margin-top: 40px;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+    }
+    .hbs-section {
+      background: white;
+      padding: 80px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .intro {
+      max-width: 800px;
+      margin: 0 auto 60px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .feature .icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .feature h3 {
+      margin-bottom: 15px;
+    }
+
+    .feature p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      border: 2px solid #b11f24;
+      color: #b11f24;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #b11f24;
+      color: white;
+    }
+    .burger {
+      font-size: 26px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      z-index: 998;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 320px;
+      height: 100vh;
+      background: #9d0b2b;
+      color: white;
+      padding: 20px;
+      transition: 0.4s ease;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .side-menu.active {
+      right: 0;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .close-btn {
+      background: none;
+      border: 2px solid white;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .menu-nav h4 {
+      margin: 25px 0 10px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .menu-nav a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      margin: 10px 0;
+      font-size: 15px;
+    }
+    @media (max-width: 750px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+      .burger {
+        display: block;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .category-header {
+        display: flex;
+        flex-direction: column;
+      }
+      .courses {
+        grid-template-columns: 1fr;
+      }
+      .card img {
+        height: 200px;
+      }
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .footer-container {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-form {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+  <body>
+    <header class="header">
+      <div class="logo">Harvard Business School Online</div>
+
+      <nav class="main-nav">
+        <div class="nav-item">
+          <button class="nav-link">Courses</button>
+          <div class="dropdown">
+            <div>
+              <h4>Business Areas</h4>
+              <a href="#">Digital Transformation & AI</a>
+              <a href="#">Marketing</a>
+              <a href="#">Strategy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-link">For Organizations</button>
+          <div class="dropdown">
+            <div>
+              <h4>Corporate Learning</h4>
+              <p>Help your employees master essential business concepts.</p>
+            </div>
+            <div>
+              <h4>Academic Solutions</h4>
+              <p>Integrate HBS Online courses into your curriculum.</p>
+            </div>
+            <div>
+              <h4>Need Help?</h4>
+              <a href="#">FAQ</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-link">Insights</button>
+          <div class="dropdown single">
+            <a href="#">Articles</a>
+            <a href="#">Case Studies</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-link">More Info</button>
+          <div class="dropdown single">
+            <a href="#">About</a>
+            <a href="#">Careers</a>
+          </div>
+        </div>
+      </nav>
+      <button class="burger" id="burgerBtn">☰</button>
+      <div class="overlay" id="overlay"></div>
+      <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+          <span>HBS ONLINE</span>
+          <button class="close-btn" id="closeBtn">✕</button>
+        </div>
+
+        <nav class="menu-nav">
+          <h4>Courses</h4>
+          <a href="#">Business Essentials</a>
+          <a href="#">Leadership & Management</a>
+          <a href="#">Strategy</a>
+          <a href="#">Marketing</a>
+          <a href="#">Digital Transformation & AI</a>
+
+          <h4>More</h4>
+          <a href="#">Insights</a>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+        </nav>
+      </div>
+    </header>
+    <section class="hero">
+      <h1>Online Business Certificate<br />Courses</h1>
+      <p>
+        Gain applicable skills, build new business capabilities, and tap into
+        the confidence you need to improve your organization and advance your
+        career.
+      </p>
+    </section>
+    <section class="category">
+      <div class="category-header">
+        <h2>Digital Transformation & AI</h2>
+        <p>
+          Develop vital skills and strategies that enable you and your
+          organization to stay competitive in the digital economy.
+        </p>
+        <button>Explore Subject →</button>
+      </div>
+
+      <div class="courses">
+        <div class="card">
+          <span class="badge new">New</span>
+          <img
+            src="https://images.unsplash.com/photo-1525182008055-f88b95ff7980"
+            alt=""
+          />
+          <h3>AI for Leaders</h3>
+          <p class="prof">Professors Karim Lakhani and Iavor Bojinov</p>
+          <p class="desc">
+            Develop the strategic insight and skills to lead AI transformation
+            ethically, effectively, and at scale.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge new">New</span>
+          <img
+            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4"
+            alt=""
+          />
+          <h3>Data Science and AI for Decision Making</h3>
+          <p class="prof">Professors Karim Lakhani and Iavor Bojinov</p>
+          <p class="desc">
+            Develop practical skills to turn data insights into strategic
+            action.
+          </p>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1531297484001-80022131f5a1"
+            alt=""
+          />
+          <h3>AI Essentials for Business</h3>
+          <p class="prof">Professor Karim Lakhani</p>
+          <p class="desc">
+            Build a foundational understanding of AI concepts to deliver
+            competitive advantage.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="category">
+      <div class="category-header">
+        <h2>Business Essentials</h2>
+        <p>
+          Interpret data to inform business decisions, explore the economic
+          foundations of strategy, and discover what’s behind the numbers in
+          financial statements.
+        </p>
+        <button>Explore Subject →</button>
+      </div>
+
+      <div class="courses">
+        <div class="card wide">
+          <h3>Credential of Readiness (CORe)</h3>
+          <p class="desc">
+            Designed to help you achieve fluency in the language of business,
+            CORe is a business fundamentals program that combines Business
+            Analytics, Economics for Managers, and Financial Accounting.
+          </p>
+
+          <div class="meta">
+            <span>10–17 weeks · 8–15 hrs/week</span>
+            <span>Apply by February 9</span>
+          </div>
+
+          <div class="price">
+            <strong>$2,650</strong>
+            <span>Credential</span>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+          />
+          <h3>Business Analytics</h3>
+          <p class="prof">Professor Janice Hammond</p>
+          <p class="desc">
+            Unlock actionable insights by mastering data analysis techniques to
+            solve real-world business challenges.
+          </p>
+          <div class="price">
+            <strong>$1,850</strong>
+            <span>Certificate</span>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c"
+          />
+          <h3>Economics for Managers</h3>
+          <p class="prof">Professor Bharat Anand</p>
+          <p class="desc">
+            Gain economic insights and learn how markets work and firms compete.
+          </p>
+          <div class="price">
+            <strong>$1,850</strong>
+            <span>Certificate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="category">
+      <div class="category-header">
+        <h2>Business Essentials</h2>
+        <p>
+          Interpret data to inform business decisions, explore the economic
+          foundations of strategy, and discover what’s behind the numbers in
+          financial statements.
+        </p>
+        <button>Explore Subject →</button>
+      </div>
+
+      <div class="courses">
+        <div class="card wide">
+          <h3>Credential of Readiness (CORe)</h3>
+          <p class="desc">
+            Designed to help you achieve fluency in the language of business,
+            CORe is a business fundamentals program that combines Business
+            Analytics, Economics for Managers, and Financial Accounting.
+          </p>
+
+          <div class="meta">
+            <span>10–17 weeks · 8–15 hrs/week</span>
+            <span>Apply by February 9</span>
+          </div>
+
+          <div class="price">
+            <strong>$2,650</strong>
+            <span>Credential</span>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+          />
+          <h3>Business Analytics</h3>
+          <p class="prof">Professor Janice Hammond</p>
+          <p class="desc">
+            Unlock actionable insights by mastering data analysis techniques to
+            solve real-world business challenges.
+          </p>
+          <div class="price">
+            <strong>$1,850</strong>
+            <span>Certificate</span>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c"
+          />
+          <h3>Economics for Managers</h3>
+          <p class="prof">Professor Bharat Anand</p>
+          <p class="desc">
+            Gain economic insights and learn how markets work and firms compete.
+          </p>
+          <div class="price">
+            <strong>$1,850</strong>
+            <span>Certificate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category">
+      <div class="category-header">
+        <h2>Business Essentials</h2>
+        <p>
+          Interpret data to inform business decisions, explore the economic
+          foundations of strategy, and discover what’s behind the numbers in
+          financial statements.
+        </p>
+        <button>Explore Subject →</button>
+      </div>
+
+      <div class="courses">
+        <div class="card wide">
+          <h3>Credential of Readiness (CORe)</h3>
+          <p class="desc">
+            Designed to help you achieve fluency in the language of business,
+            CORe is a business fundamentals program that combines Business
+            Analytics, Economics for Managers, and Financial Accounting.
+          </p>
+
+          <div class="meta">
+            <span>10–17 weeks · 8–15 hrs/week</span>
+            <span>Apply by February 9</span>
+          </div>
+
+          <div class="price">
+            <strong>$2,650</strong>
+            <span>Credential</span>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+          />
+          <h3>Business Analytics</h3>
+          <p class="prof">Professor Janice Hammond</p>
+          <p class="desc">
+            Unlock actionable insights by mastering data analysis techniques to
+            solve real-world business challenges.
+          </p>
+          <div class="price">
+            <strong>$1,850</strong>
+            <span>Certificate</span>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c"
+          />
+          <h3>Economics for Managers</h3>
+          <p class="prof">Professor Bharat Anand</p>
+          <p class="desc">
+            Gain economic insights and learn how markets work and firms compete.
+          </p>
+          <div class="price">
+            <strong>$1,850</strong>
+            <span>Certificate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="category">
+      <div class="category-header">
+        <h2>Business Essentials</h2>
+        <p>
+          Interpret data to inform business decisions, explore the economic
+          foundations of strategy, and discover what’s behind the numbers in
+          financial statements.
+        </p>
+        <button>Explore Subject →</button>
+      </div>
+
+      <div class="courses">
+        <div class="card wide">
+          <h3>Credential of Readiness (CORe)</h3>
+          <p class="desc">
+            Designed to help you achieve fluency in the language of business,
+            CORe is a business fundamentals program that combines Business
+            Analytics, Economics for Managers, and Financial Accounting.
+          </p>
+
+          <div class="meta">
+            <span>10–17 weeks · 8–15 hrs/week</span>
+            <span>Apply by February 9</span>
+          </div>
+
+          <div class="price">
+            <strong>$2,650</strong>
+            <span>Credential</span>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+          />
+          <h3>Business Analytics</h3>
+          <p class="prof">Professor Janice Hammond</p>
+          <p class="desc">
+            Unlock actionable insights by mastering data analysis techniques to
+            solve real-world business challenges.
+          </p>
+          <div class="price">
+            <strong>$1,850</strong>
+            <span>Certificate</span>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c"
+          />
+          <h3>Economics for Managers</h3>
+          <p class="prof">Professor Bharat Anand</p>
+          <p class="desc">
+            Gain economic insights and learn how markets work and firms compete.
+          </p>
+          <div class="price">
+            <strong>$1,850</strong>
+            <span>Certificate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="multi">
+      <div class="multi-title">
+        <span></span>
+        <h2>MULTI-COURSE CREDENTIAL PROGRAMS</h2>
+        <span></span>
+      </div>
+      <div class="multi-card">
+        <div class="img-box">
+          <span class="badge red">7 Courses</span>
+          <img
+            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+          />
+        </div>
+
+        <div class="content">
+          <h3>
+            Credential of Leadership, Impact, and Management in Business (CLIMB)
+          </h3>
+          <p>
+            CLIMB enables new and experienced leaders to ignite their careers
+            with a combination of vital and forward-looking business skills,
+            self-reflection, and an immersive cohort-based learning experience.
+          </p>
+
+          <div class="info">
+            <p>1 year · 5–9 hrs/week</p>
+            <p>Apply by March 25th · Enroll by April 2nd</p>
+            <p class="price">$15,000 (four installments of $3,750)</p>
+          </div>
+
+          <div class="type">Credential 📄</div>
+        </div>
+      </div>
+      <div class="multi-card">
+        <div class="img-box">
+          <span class="badge updated">Updated</span>
+          <img
+            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837"
+          />
+        </div>
+
+        <div class="content">
+          <h3>Credential of Digital Innovation and Strategy</h3>
+          <p>
+            Build the skill set and strategic acumen to navigate digital
+            transformation and compete in an AI-powered world through
+            coursework, team activities, and a hands-on capstone project.
+          </p>
+
+          <div class="info">
+            <p>6 months · 5–6 hrs/week</p>
+            <p class="price">$6,500</p>
+          </div>
+
+          <div class="type">Credential 📄</div>
+        </div>
+      </div>
+    </section>
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <title>HBS Online Section</title>
+        <link rel="stylesheet" href="style.css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      </head>
+      <body>
+        <section class="hbs-section">
+          <div class="container">
+            <h5 class="subtitle">WHAT SETS HBS ONLINE APART?</h5>
+            <p class="intro">
+              Our flexible, online programs are designed to bring the Harvard
+              Business School classroom to you, and are built around three key
+              characteristics:
+            </p>
+
+            <div class="features">
+              <div class="feature">
+                <div class="icon">🌍</div>
+                <h3>Real-World Cases</h3>
+                <p>
+                  Apply your learning through real-world examples and experience
+                  Harvard Business School’s signature case method.
+                </p>
+              </div>
+
+              <div class="feature">
+                <div class="icon">⚙️</div>
+                <h3>Active</h3>
+                <p>
+                  Immerse yourself in a dynamic, interactive learning experience
+                  with polls, quizzes, and problem-solving exercises.
+                </p>
+              </div>
+
+              <div class="feature">
+                <div class="icon">🤝</div>
+                <h3>Social</h3>
+                <p>
+                  Join a global community of business professionals.
+                  Collaborate, ask questions, and build lasting connections.
+                </p>
+              </div>
+            </div>
+
+            <a href="#" class="btn"
+              >LEARN MORE ABOUT THE HBS ONLINE LEARNING MODEL →</a
+            >
+          </div>
+        </section>
+      </body>
+    </html>
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h4>About</h4>
+          <p>
+            Our platform delivers world-class online programs designed to help
+            professionals grow, lead, and succeed in a changing world.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="#">Business</a></li>
+            <li><a href="#">Leadership</a></li>
+            <li><a href="#">Strategy</a></li>
+            <li><a href="#">Innovation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Admissions</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Stay Connected</h4>
+          <p>Subscribe to receive updates and new course announcements.</p>
+          <form class="footer-form">
+            <input type="email" placeholder="Your email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Online Education Platform. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      const burgerBtn = document.getElementById("burgerBtn");
+      const sideMenu = document.getElementById("sideMenu");
+      const overlay = document.getElementById("overlay");
+      const closeBtn = document.getElementById("closeBtn");
+
+      burgerBtn.addEventListener("click", () => {
+        sideMenu.classList.add("active");
+        overlay.classList.add("active");
+      });
+
+      closeBtn.addEventListener("click", closeMenu);
+      overlay.addEventListener("click", closeMenu);
+
+      function closeMenu() {
+        sideMenu.classList.remove("active");
+        overlay.classList.remove("active");
+      }
+
+      const navItems = document.querySelectorAll(".nav-item");
+
+      navItems.forEach((item) => {
+        const btn = item.querySelector(".nav-link");
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+
+          navItems.forEach((i) => {
+            if (i !== item) i.classList.remove("active");
+          });
+          item.classList.toggle("active");
+        });
+      });
+
+      document.addEventListener("click", () => {
+        navItems.forEach((i) => i.classList.remove("active"));
+      });
+    </script>
+  </body>
+</html>
